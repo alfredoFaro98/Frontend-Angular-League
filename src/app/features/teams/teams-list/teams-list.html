@@ -1,0 +1,27 @@
+<section class="container">
+  <h1>Teams</h1>
+
+  <input
+    class="search"
+    type="search"
+    placeholder="Cerca team..."
+    [(ngModel)]="q"
+  />
+
+  <table class="table" *ngIf="filtered().length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filtered()">
+        <td>{{ t.id }}</td>
+        <td>{{ t.name }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!filtered().length">Nessun team trovato.</p>
+</section>
